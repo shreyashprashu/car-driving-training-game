@@ -1,0 +1,42 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.halfclutch.app"
+    compileSdk 36
+    defaultConfig {
+        applicationId "com.halfclutch.app"
+        minSdk 24          // Android 7 and newer
+        targetSdk 36
+        versionCode 10000
+        versionName "1.0.0"
+    }
+    signingConfigs {
+        // The release key lives outside the project. Set these four in ~/.gradle/gradle.properties.
+        if (project.hasProperty("HC_STORE_FILE")) {
+            release {
+                storeFile file(HC_STORE_FILE)
+                storePassword HC_STORE_PASSWORD
+                keyAlias HC_KEY_ALIAS
+                keyPassword HC_KEY_PASSWORD
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            if (project.hasProperty("HC_STORE_FILE")) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    androidResources { noCompress "woff2" }
+}
+
+// The game itself is copied in by: npm run android
+tasks.register("checkGame") {
+    doLast {
+        if (!file("src/main/assets/www/index.html").exists()) throw new GradleException("The game files are missing. Run: npm run android")
+    }
+}
+preBuild.dependsOn "checkGame"

@@ -1,0 +1,1 @@
+-keepclassmembers class com.halfclutch.app.MainActivity$Bridge { @android.webkit.JavascriptInterface <methods>; }

@@ -1,0 +1,9 @@
+import fs from 'node:fs'; import path from 'node:path'; import { describe, expect, it } from 'vitest'; import { voiceLines } from '../tools/voice/lines'; import { clipKey } from '../src/audio/key'; import index from '../src/data/voice.json';
+const root = path.resolve(import.meta.dirname, '..'), at = index.at as unknown as Record<string, [number, number, number]>, files = index.files as Record<string, string>;
+describe('voice guide', () => {
+  const lines = voiceLines(root);
+  it('has a recording for every sentence in both languages (run: npm run voice)', () => { for (const l of ['en', 'hi'] as const) for (const x of lines) expect(at[clipKey(x.t[l])], `${l}: ${x.t[l]}`).toBeTruthy(); });
+  it('points into sound files that exist, sentence by sentence', () => { for (const l of ['en', 'hi'] as const) for (const x of lines) { const [p, from, size] = at[clipKey(x.t[l])], b = fs.readFileSync(path.join(root, 'public/vo', files[l + p])); expect(from + size).toBeLessThanOrEqual(b.length); expect(size).toBeGreaterThan(2500); expect(b[from]).toBe(255); expect(b[from + 1] & 224).toBe(224); } });
+  it('never gives two sentences the same name', () => { const seen = new Map<string, string>(); for (const x of lines) for (const l of ['en', 'hi'] as const) { const k = clipKey(x.t[l]); expect(seen.get(k) ?? x.t[l]).toBe(x.t[l]); seen.set(k, x.t[l]); } });
+  it('keeps no key in the project', () => { const bad: string[] = [], walk = (d: string) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (['node_modules', '.git', 'voice', 'dist', 'public/vo'].includes(path.relative(root, p))) continue; if (f.isDirectory()) walk(p); else if (fs.statSync(p).size < 5e6 && /sk-(proj|svcacct|live)-[\w-]{20}/.test(fs.readFileSync(p, 'latin1'))) bad.push(p); } }; walk(root); expect(bad).toEqual([]); });
+});

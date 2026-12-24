@@ -1,0 +1,33 @@
+{
+  "name": "half-clutch",
+  "version": "1.0.0",
+  "description": "A 3D game that teaches manual driving on real Indian roads",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "city": "node tools/build-city.mjs",
+    "preview": "vite preview",
+    "android": "npm run build && node tools/android.mjs",
+    "city:fetch": "node tools/fetch-city.mjs",
+    "voice": "node tools/voice/record.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/khand": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.180.0",
+    "clipper-lib": "^6.4.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true
+}
