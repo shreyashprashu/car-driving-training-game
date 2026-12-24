@@ -1,6 +1,6 @@
 # Half Clutch for Android
 
-The app shows the same game full screen, without internet. It adds the phone's own voice, vibration and "keep the screen on". It works on Android 7 and newer, on phones and tablets, and asks for no personal permissions.
+The app shows the same game full screen, without internet. It adds vibration and "keep the screen on", and uses the phone's own voice if a recording cannot be played. It works on Android 7 and newer, on phones and tablets, and asks for no personal permissions.
 
 ## Build it
 
@@ -14,6 +14,14 @@ npm run android
 3. Press Run for a phone, or Build > Generate Signed App Bundle for the Play Store.
 
 Repeat step 1 after every change to the game.
+
+Without Android Studio, use Java 17 and the Android SDK command line tools, set `ANDROID_HOME`, then run this in the `android` folder:
+
+```bash
+./gradlew assembleDebug
+```
+
+The test app is then in `app/build/outputs/apk/debug/`. It is signed with a test key, so it can be installed on a phone but not uploaded to the Play Store.
 
 ## Check on a real phone first
 

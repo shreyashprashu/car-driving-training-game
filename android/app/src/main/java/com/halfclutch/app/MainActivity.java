@@ -106,7 +106,9 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.hcBack ? window.hcBack() : false", used -> { if (!"true".equals(used)) finish(); });
     }
 
+    /** Older phones only. Android 16 and newer call the listener registered in onCreate instead. */
     @Override
+    @SuppressLint("GestureBackNavigation")
     @SuppressWarnings("deprecation")
     public void onBackPressed() { back(); }
 
