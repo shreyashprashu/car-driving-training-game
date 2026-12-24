@@ -7,8 +7,8 @@ android {
         applicationId "com.halfclutch.app"
         minSdk 24          // Android 7 and newer
         targetSdk 36
-        versionCode 10000
-        versionName "1.0.0"
+        versionCode 10001
+        versionName "1.0.1"
     }
     signingConfigs {
         // The release key lives outside the project. Set these four in ~/.gradle/gradle.properties.

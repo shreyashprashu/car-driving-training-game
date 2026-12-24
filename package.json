@@ -1,6 +1,6 @@
 {
   "name": "half-clutch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A 3D game that teaches manual driving on real Indian roads",
   "scripts": {
     "test": "vitest run",
