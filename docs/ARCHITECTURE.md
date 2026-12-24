@@ -11,7 +11,7 @@ src/
   render/    draws a drive with three.js. Only reads from core and game
   ui/        menus, pedals, gear gate, wheel, animated hand
   input/     touch, keys, controller and tilt become the same five numbers
-  audio/     engine, horns, rain and voice, all made by code
+  audio/     engine, horns and rain made by code; the guide speaks from recordings in public/vo
   main.ts    connects the parts and runs the clock
 ```
 

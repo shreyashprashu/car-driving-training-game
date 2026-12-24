@@ -59,3 +59,13 @@ Add a line to `src/data/traffic/types.ts`, a shape in `src/render/vehicles.ts`, 
 ## A language
 
 Every sentence is written as `T('English', 'हिन्दी')`. For a third language, add the field to `Text` in `src/core/types.ts`. The type checker then lists every sentence that still needs a translation.
+
+## The voice
+
+Every sentence the guide says is a recording. After you add or change a lesson text, record the new sentences:
+
+```bash
+OPENAI_API_KEY=your-key npm run voice
+```
+
+Only missing sentences are recorded, in English and Hindi, and packed into `public/vo`. The key is read from the environment and never saved, so keep it out of the project. `npm test` fails and names a sentence that still needs a recording.
